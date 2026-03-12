@@ -1,0 +1,44 @@
+# Weak classifier and Top-K filtering config
+data:
+  data_dir: "data/raw/ISIC_2019"
+  split_file: "data/split_info.json"
+  num_workers: 4
+  num_classes: 8
+  image_size: 224
+  transform_mode: "cls"
+
+supplementation:
+  target_count_per_class: 2000
+
+weak_classifier:
+  num_classes: 8
+  pretrained: true
+  batch_size: 128
+  optimizer: "sgd"
+  learning_rate: 0.001
+  momentum: 0.9
+  weight_decay: 5.0e-4
+  num_epochs: 20
+  lr_schedule: "step"
+  step_size: 10
+  gamma: 0.1
+
+temperature_scaling:
+  # Optimize a temperature scalar on validation NLL.
+  lr: 0.01
+  max_iter: 1000
+
+filtering:
+  # Legacy options kept for older CLI flows.
+  oversample_ratio: 10
+  keep_ratio: 1
+  synthetic_dir: "data/synthetic/unfiltered"
+  output_dir: "data/synthetic/filtered"
+  inference_batch_size: 128
+  overwrite_output: true
+
+output:
+  checkpoint_dir: "outputs/checkpoints/filter"
+  log_dir: "outputs/logs/filter"
+
+seed: 42

@@ -1,0 +1,35 @@
+# Downstream ViT-B/16 config
+data:
+  data_dir: "data/raw/ISIC_2019"
+  split_file: "data/split_info.json"
+  synthetic_unfiltered_dir: "data/synthetic/unfiltered"
+  synthetic_filtered_dir: "data/synthetic/filtered"
+  num_workers: 4
+  num_classes: 8
+
+supplementation:
+  target_count_per_class: 2000
+  use_balanced_sampling_for_overflow: true
+
+vit:
+  model_id: "google/vit-base-patch16-224"
+  num_classes: 8
+  image_size: 224
+  batch_size: 64
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  num_epochs: 30
+  warmup_ratio: 0.1
+  lr_schedule: "cosine_warmup"
+  early_stopping_patience: 7
+  early_stopping_metric: "val_macro_f1"
+  transform_mode: "cls"
+
+output:
+  checkpoint_dir: "outputs/checkpoints"
+  log_dir: "outputs/logs"
+  results_dir: "outputs/results"
+
+seed: 42
